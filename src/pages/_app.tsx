@@ -1,9 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { Agentation } from 'agentation';
 import { AppProps } from 'next/app';
 import Head from 'next/head';
 
 import Layout from '@/components/Layout';
 import { StorageProvider } from '@/stores/storage';
+
 import '@/styles/globals.css';
 
 const queryClient = new QueryClient({
@@ -31,6 +33,9 @@ export default function App({ Component, pageProps }: AppProps) {
           <Layout>
             <Component {...pageProps} />
           </Layout>
+          {process.env.NODE_ENV === 'development' && (
+            <Agentation endpoint="http://localhost:4747" />
+          )}
         </StorageProvider>
       </QueryClientProvider>
     </>
